@@ -1,0 +1,389 @@
+/* ── Root ── */
+.lp-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #060b18;
+  position: relative;
+  overflow: hidden;
+  padding: 1rem;
+}
+
+/* ── Background glow ── */
+.lp-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lp-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 25%, rgba(56,189,248,0.12) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 15%, rgba(139,92,246,0.1) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 80%, rgba(16,185,129,0.07) 0%, transparent 45%);
+}
+
+/* ── Floating particles ── */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: float-up linear infinite;
+  opacity: 0;
+}
+.p1  { width:4px;  height:4px;  background:#38bdf8; left:8%;   animation-duration:6s;  animation-delay:0s;   }
+.p2  { width:3px;  height:3px;  background:#8b5cf6; left:18%;  animation-duration:8s;  animation-delay:-2s;  }
+.p3  { width:5px;  height:5px;  background:#10b981; left:30%;  animation-duration:7s;  animation-delay:-4s;  }
+.p4  { width:3px;  height:3px;  background:#f59e0b; left:45%;  animation-duration:9s;  animation-delay:-1s;  }
+.p5  { width:4px;  height:4px;  background:#38bdf8; left:60%;  animation-duration:6.5s;animation-delay:-3s;  }
+.p6  { width:3px;  height:3px;  background:#ef4444; left:72%;  animation-duration:8.5s;animation-delay:-5s;  }
+.p7  { width:5px;  height:5px;  background:#8b5cf6; left:85%;  animation-duration:7.5s;animation-delay:-2.5s;}
+.p8  { width:3px;  height:3px;  background:#10b981; left:93%;  animation-duration:6s;  animation-delay:-1.5s;}
+
+@keyframes float-up {
+  0%   { bottom: -10px; opacity: 0; transform: translateX(0); }
+  10%  { opacity: 0.8; }
+  50%  { transform: translateX(30px); }
+  90%  { opacity: 0.4; }
+  100% { bottom: 100vh; opacity: 0; transform: translateX(-20px); }
+}
+
+/* ── Roads (3 horizontal lanes) ── */
+.road-top, .road-mid, .road-bot {
+  position: absolute;
+  left: 0; right: 0;
+  background: #111827;
+  border-top: 2px solid #1f2937;
+  border-bottom: 2px solid #1f2937;
+  overflow: hidden;
+}
+
+.road-top { top: 8%;  height: 70px; }
+.road-mid { top: 42%; height: 70px; }
+.road-bot { bottom: 5%; height: 70px; }
+
+/* Lane dashes */
+.road-top::after,
+.road-mid::after,
+.road-bot::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0;
+  width: 200%;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #f59e0b 0px, #f59e0b 40px,
+    transparent 40px, transparent 80px
+  );
+  transform: translateY(-50%);
+  animation: road-scroll 0.8s linear infinite;
+}
+
+.road-mid::after { animation-direction: reverse; background: repeating-linear-gradient(
+  90deg, #38bdf8 0px, #38bdf8 40px, transparent 40px, transparent 80px
+); }
+
+@keyframes road-scroll {
+  0%   { transform: translateY(-50%) translateX(0); }
+  100% { transform: translateY(-50%) translateX(-80px); }
+}
+
+/* ── Vehicles ── */
+.moving-car, .moving-bike {
+  position: absolute;
+}
+
+.moving-car { width: 90px;  height: 45px; }
+.moving-bike { width: 60px; height: 38px; }
+
+/* Top road — left to right, fast */
+.c1 { top: calc(8% + 10px);  animation: drive-r 4s  linear infinite; animation-delay: 0s;    }
+.c2 { top: calc(8% + 10px);  animation: drive-r 5.5s linear infinite; animation-delay: -2s;  }
+.b1 { top: calc(8% + 14px);  animation: drive-r 3.2s linear infinite; animation-delay: -1s;  }
+
+/* Mid road — right to left (oncoming), medium */
+.c3 { top: calc(42% + 10px); animation: drive-l 5s  linear infinite; animation-delay: 0s;    }
+.b2 { top: calc(42% + 14px); animation: drive-l 3.8s linear infinite; animation-delay: -1.8s;}
+.c4 { top: calc(42% + 10px); animation: drive-l 6.5s linear infinite; animation-delay: -3s;  }
+
+/* Bottom road — left to right, slow with bounce */
+.c5 { bottom: calc(5% + 10px); animation: drive-r-bounce 7s  linear infinite; animation-delay: 0s;   }
+.b3 { bottom: calc(5% + 14px); animation: drive-r-bounce 5s  linear infinite; animation-delay: -2.5s;}
+.c6 { bottom: calc(5% + 10px); animation: drive-r-bounce 8.5s linear infinite; animation-delay: -4s; }
+
+@keyframes drive-r {
+  0%   { left: -110px; }
+  100% { left: 110vw; }
+}
+
+@keyframes drive-l {
+  0%   { left: 110vw;  transform: scaleX(-1); }
+  100% { left: -110px; transform: scaleX(-1); }
+}
+
+@keyframes drive-r-bounce {
+  0%   { left: -110px; transform: translateY(0px); }
+  20%  { transform: translateY(-6px); }
+  40%  { transform: translateY(0px); }
+  60%  { transform: translateY(-4px); }
+  80%  { transform: translateY(0px); }
+  100% { left: 110vw;  transform: translateY(0px); }
+}
+
+/* ── Login Card ── */
+.lp-card {
+  position: relative;
+  z-index: 10;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(56,189,248,0.2);
+  border-radius: 20px;
+  padding: 2rem 2rem 1.5rem;
+  width: 100%;
+  max-width: 420px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(56,189,248,0.1);
+}
+
+/* ── Card Top ── */
+.lp-card-top {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.lp-icon {
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.lp-card-top h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  color: #38bdf8;
+  letter-spacing: -0.5px;
+}
+
+.lp-card-top p {
+  margin: 0.3rem 0 0;
+  font-size: 0.78rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* ── Vehicle Badges ── */
+.lp-vehicles {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.vbadge {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 0.65rem 0.4rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.vbadge:hover {
+  background: rgba(56,189,248,0.08);
+  border-color: rgba(56,189,248,0.25);
+}
+
+.vbadge svg { width: 100%; max-width: 70px; height: auto; }
+
+.vbadge span {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* ── Form ── */
+.lp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.lp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.lp-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.lp-field input {
+  padding: 0.7rem 0.9rem;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 9px;
+  font-size: 0.92rem;
+  color: #f1f5f9;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.lp-field input::placeholder { color: #475569; }
+
+.lp-field input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56,189,248,0.15);
+}
+
+.pw-wrap {
+  position: relative;
+}
+
+.pw-wrap input { padding-right: 2.8rem; }
+
+.pw-toggle {
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+  line-height: 1;
+}
+
+.lp-error {
+  font-size: 0.82rem;
+  color: #f87171;
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: 7px;
+  padding: 0.5rem 0.75rem;
+}
+
+.lp-btn {
+  padding: 0.8rem;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  margin-top: 0.2rem;
+  letter-spacing: 0.3px;
+}
+
+.lp-btn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.lp-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ── Hint ── */
+.lp-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-size: 0.76rem;
+  color: #475569;
+  flex-wrap: wrap;
+}
+
+.lp-hint code {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  color: #38bdf8;
+  font-size: 0.76rem;
+}
+
+/* ── Stats bar ── */
+.lp-stats {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.lp-stat {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.lp-stat strong { font-size: 1rem; color: #38bdf8; }
+.lp-stat span   { font-size: 0.7rem; color: #475569; }
+
+/* ── Quick user select ── */
+.lp-users-label {
+  font-size: 0.72rem;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+
+.lp-user-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.lp-user-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+}
+
+.lp-user-btn:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--user-color);
+}
+
+.lp-user-btn.selected {
+  background: rgba(255,255,255,0.07);
+  border-color: var(--user-color);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--user-color) 30%, transparent);
+}
+
+.lp-user-avatar { font-size: 1.2rem; }
+.lp-user-name   { font-size: 0.82rem; font-weight: 700; color: #e2e8f0; }
+.lp-user-role   { font-size: 0.68rem; color: #64748b; }
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .lp-card { padding: 1.5rem 1.25rem; }
+  .lp-card-top h1 { font-size: 1.4rem; }
+  .lp-user-grid { grid-template-columns: 1fr 1fr; }
+}
